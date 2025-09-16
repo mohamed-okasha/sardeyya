@@ -1,0 +1,28 @@
+# Node.js dependencies
+node_modules/
+
+# Python virtual environments
+venv/
+.env/
+
+# macOS system files
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+.cache/
+
+# Build output
+dist/
+build/
+out/
+
+# Logs
+*.log
+
+# Coverage reports
+coverage/
+
+# Temporary files
+tmp/

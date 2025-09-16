@@ -1,0 +1,358 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Performance optimizations for animations */
+.main-card,
+.nav-button,
+.scale-button,
+.sound-button {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+/* Add perspective for 3D animations */
+.timeline-container {
+  perspective: 1000px;
+}
+
+body {
+  font-family: 'Noto Sans Arabic', sans-serif;
+  background: 
+    linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(204, 8, 8, 0.7) 100%),
+    url('/images/background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+}
+
+.timeline-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  gap: 20px;
+}
+
+.navigation-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  justify-content: center;
+}
+
+.navigation-section.previous {
+  flex-direction: column;
+}
+
+.navigation-section.next {
+  flex-direction: column;
+}
+
+.nav-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.period-preview {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.period-preview .date {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+
+.period-preview .title {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.main-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.main-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.parent-period-info {
+  background: linear-gradient(135deg, #000000, #cc0808);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.parent-label {
+  opacity: 0.8;
+  margin-left: 5px;
+}
+
+.parent-title {
+  font-weight: 600;
+}
+
+.card-header {
+  margin-bottom: 30px;
+}
+
+.period-title {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #2d3748;
+  margin-bottom: 15px;
+  line-height: 1.2;
+}
+
+.period-date {
+  font-size: 1.2rem;
+  color: #667eea;
+  font-weight: 500;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card-body {
+  margin-bottom: 30px;
+}
+
+.period-description {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #4a5568;
+  text-align: justify;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: 20px;
+}
+
+.sound-button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+  /* Hide sound button - keeping code for future use */
+  display: none;
+}
+
+.sound-button:hover {
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.scale-info {
+  font-size: 0.9rem;
+  color: #718096;
+  font-weight: 500;
+}
+
+.scale-controls {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.scale-button {
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 25px;
+  padding: 12px 20px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  font-family: 'Noto Sans Arabic', sans-serif;
+}
+
+.scale-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.timeline-scale {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.scale-markers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scale-marker {
+  width: 40px;
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  position: relative;
+}
+
+.scale-marker.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.scale-marker::after {
+  content: attr(data-label);
+  position: absolute;
+  right: 50px;
+  top: -8px;
+  font-size: 12px;
+  color: #4a5568;
+  white-space: nowrap;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.instructions {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  color: #4a5568;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.scale-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #4a5568;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.timeline-scale {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .timeline-container {
+    padding: 10px;
+  }
+  
+  .main-card {
+    padding: 25px;
+  }
+  
+  .period-title {
+    font-size: 2rem;
+  }
+  
+  .period-description {
+    font-size: 1rem;
+  }
+  
+  .navigation-section {
+    flex-direction: row;
+  }
+  
+  .navigation-section.previous,
+  .navigation-section.next {
+    flex-direction: row;
+  }
+  
+  .nav-button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .scale-controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .timeline-scale {
+    position: static;
+    transform: none;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .instructions {
+    position: static;
+    transform: none;
+    margin-top: 20px;
+    font-size: 12px;
+  }
+}
